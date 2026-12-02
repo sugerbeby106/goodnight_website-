@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Goodnight 🌙</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Bầu trời đêm -->
+    <div class="sky">
+
+        <!-- Những ngôi sao -->
+        <div class="stars" id="stars"></div>
+
+        <!-- Mặt trăng -->
+        <div class="moon">
+            <div class="moon-crater crater-1"></div>
+            <div class="moon-crater crater-2"></div>
+            <div class="moon-crater crater-3"></div>
+        </div>
+
+        <!-- Mây -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+
+        <!-- Tuyết -->
+        <div id="snow-container"></div>
+
+    </div>
+
+    <!-- Nội dung chính -->
+    <main class="container">
+
+        <div class="greeting">
+            <p class="small-title">A LITTLE MESSAGE FOR YOU</p>
+
+            <h1>Good Night</h1>
+
+            <p class="subtitle">
+                The stars are shining just for you.
+            </p>
+
+            <div class="divider">
+                <span>✦</span>
+            </div>
+
+            <p class="description">
+                Before you close your eyes tonight,
+                I have something to tell you...
+            </p>
+
+            <button id="open-button">
+                Open my little message
+                <span>♡</span>
+            </button>
+        </div>
+
+        <!-- Lời nhắn -->
+        <section class="message-card" id="message-card">
+
+            <div class="card-star">✧</div>
+
+            <p class="card-title">A MESSAGE FROM ME</p>
+
+            <p id="typed-message"></p>
+
+            <p class="signature">With love, ♡</p>
+
+        </section>
+
+        <p class="footer">
+            Made with a little love and lots of stars.
+        </p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

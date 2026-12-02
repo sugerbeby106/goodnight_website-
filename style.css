@@ -1,0 +1,379 @@
+
+/* ===== CÀI ĐẶT CHUNG ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    background: #090d24;
+    color: #fff;
+}
+
+/* ===== BẦU TRỜI ===== */
+
+.sky {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #33365f 0%,
+            #171c3e 45%,
+            #090d24 100%
+        );
+    z-index: -1;
+}
+
+/* ===== SAO ===== */
+
+.stars {
+    position: absolute;
+    inset: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #fff;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+/* ===== MẶT TRĂNG ===== */
+
+.moon {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    top: 10%;
+    right: 15%;
+
+    border-radius: 50%;
+    background: #fff1c9;
+
+    box-shadow:
+        0 0 25px #fff1c9,
+        0 0 65px rgba(255, 241, 201, 0.4),
+        0 0 120px rgba(255, 241, 201, 0.2);
+
+    animation: moon-glow 4s infinite alternate;
+}
+
+@keyframes moon-glow {
+    from {
+        box-shadow: 0 0 25px #fff1c9;
+    }
+
+    to {
+        box-shadow:
+            0 0 40px #fff1c9,
+            0 0 100px rgba(255, 241, 201, 0.4);
+    }
+}
+
+.moon-crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(195, 174, 135, 0.18);
+}
+
+.crater-1 {
+    width: 23px;
+    height: 23px;
+    top: 25px;
+    left: 25px;
+}
+
+.crater-2 {
+    width: 14px;
+    height: 14px;
+    top: 65px;
+    left: 65px;
+}
+
+.crater-3 {
+    width: 10px;
+    height: 10px;
+    top: 30px;
+    left: 75px;
+}
+
+/* ===== MÂY ===== */
+
+.cloud {
+    position: absolute;
+    width: 170px;
+    height: 45px;
+    background: rgba(150, 155, 205, 0.12);
+    border-radius: 50px;
+    filter: blur(5px);
+}
+
+.cloud-1 {
+    top: 25%;
+    left: -180px;
+    animation: move-cloud 45s linear infinite;
+}
+
+.cloud-2 {
+    top: 55%;
+    left: -180px;
+    transform: scale(1.5);
+    animation: move-cloud 65s linear infinite;
+    animation-delay: -20s;
+}
+
+.cloud-3 {
+    top: 75%;
+    left: -180px;
+    transform: scale(0.8);
+    animation: move-cloud 55s linear infinite;
+    animation-delay: -10s;
+}
+
+@keyframes move-cloud {
+    from {
+        left: -200px;
+    }
+
+    to {
+        left: 110%;
+    }
+}
+
+/* ===== TUYẾT RƠI ===== */
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ===== NỘI DUNG CHÍNH ===== */
+
+.container {
+    min-height: 100vh;
+    padding: 70px 20px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.greeting {
+    max-width: 600px;
+    animation: fade-in 2s ease;
+}
+
+.small-title {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #c6c1e8;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(55px, 10vw, 90px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    color: #fff2d8;
+    text-shadow: 0 0 30px rgba(255, 235, 190, 0.35);
+}
+
+.subtitle {
+    margin-top: 15px;
+    color: #c9c8e5;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.divider {
+    margin: 30px auto;
+    color: #f7dca6;
+    font-size: 22px;
+}
+
+.description {
+    color: #d1d0e8;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* ===== NÚT BẤM ===== */
+
+button {
+    padding: 15px 28px;
+    border: 1px solid rgba(255, 239, 206, 0.6);
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff2d8;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.4s;
+    backdrop-filter: blur(8px);
+}
+
+button:hover {
+    background: rgba(255, 239, 206, 0.2);
+    box-shadow: 0 0 25px rgba(255, 239, 206, 0.25);
+    transform: translateY(-4px);
+}
+
+button span {
+    margin-left: 8px;
+}
+
+/* ===== THẺ LỜI NHẮN ===== */
+
+.message-card {
+    display: none;
+    width: min(90%, 450px);
+    margin-top: 35px;
+    padding: 35px 30px;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+}
+
+.message-card.show {
+    display: block;
+    animation: card-appear 1.2s ease;
+}
+
+@keyframes card-appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-star {
+    font-size: 30px;
+    color: #ffe8b7;
+    margin-bottom: 15px;
+}
+
+.card-title {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #c6c1e8;
+    margin-bottom: 25px;
+}
+
+#typed-message {
+    min-height: 100px;
+    color: #fff5e7;
+    font-size: 17px;
+    line-height: 2;
+    white-space: pre-wrap;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #e7c9d8;
+    font-style: italic;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+    margin-top: 45px;
+    color: rgba(220, 220, 245, 0.5);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* ===== HIỆU ỨNG XUẤT HIỆN ===== */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ĐIỆN THOẠI ===== */
+
+@media (max-width: 600px) {
+    .moon {
+        width: 85px;
+        height: 85px;
+        top: 8%;
+        right: 10%;
+    }
+
+    .container {
+        padding-top: 140px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .message-card {
+        padding: 28px 20px;
+    }
+}
+
+/* Tôn trọng cài đặt giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
